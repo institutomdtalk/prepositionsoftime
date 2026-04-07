@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Prepositions of Time — MD Talk</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --navy:        #0B1D3A;
+  --navy-deep:   #050D1A;
+  --navy-mid:    #0F2645;
+  --navy-light:  #163158;
+  --navy-surface:#0A1929;
+  --gold:        #C4A45A;
+  --gold-light:  #D4BA7A;
+  --gold-pale:   #E8D9B0;
+  --gold-glow:   rgba(196,164,90,0.12);
+  --gold-faint:  rgba(196,164,90,0.06);
+  --gold-line:   rgba(196,164,90,0.18);
+  --white:       #FFFFFF;
+  --cream:       rgba(255,255,255,0.88);
+  --muted:       rgba(255,255,255,0.42);
+  --rule:        rgba(196,164,90,0.12);
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans:  'Raleway', 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+  font-family: var(--sans);
+  background: var(--navy-deep);
+  color: var(--white);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ═══ PIN ═══ */
+#pin-screen {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--navy-deep);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+#pin-screen::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 50% at 20% 20%, rgba(196,164,90,0.06) 0%, transparent 60%),
+              radial-gradient(ellipse 50% 60% at 80% 80%, rgba(22,49,88,0.5) 0%, transparent 60%);
+  pointer-events: none;
+}
+#pin-screen::after {
+  content: ''; position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(196,164,90,0.10) 1px, transparent 1px);
+  background-size: 44px 44px; pointer-events: none; opacity: 0.6;
+}
+#pin-screen.unlocking { opacity: 0; transform: scale(1.03); pointer-events: none; }
+
+.pin-inner {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center;
+}
+
+.pin-overline {
+  font-size: 10px; font-weight: 600; letter-spacing: 5px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 2rem;
+  opacity: 0; animation: revealUp 0.9s cubic-bezier(0.22,1,0.36,1) 0.3s forwards;
+}
+
+.pin-title {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 300; line-height: 1.05;
+  color: var(--white); text-align: center;
+  margin-bottom: 0.35rem; letter-spacing: -0.01em;
+  opacity: 0; animation: revealUp 1s cubic-bezier(0.22,1,0.36,1) 0.5s forwards;
+}
+.pin-title em { font-style: italic; color: var(--gold-light); }
+
+.pin-divider {
+  width: 40px; height: 1px; background: var(--gold);
+  margin: 1.5rem auto 1.75rem;
+  opacity: 0; animation: revealUp 0.9s ease 0.65s forwards;
+}
+
+.pin-sub {
+  font-size: 10px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 2.5rem;
+  opacity: 0; animation: revealUp 0.9s ease 0.7s forwards;
+}
+
+.pin-label {
+  font-size: 9px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(196,164,90,0.45); margin-bottom: 1.25rem;
+  opacity: 0; animation: revealUp 0.9s ease 0.85s forwards;
+}
+
+.pin-dots {
+  display: flex; gap: 1rem; margin-bottom: 2.25rem;
+  opacity: 0; animation: revealUp 0.9s ease 0.95s forwards;
+}
+.pin-dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  border: 1px solid rgba(196,164,90,0.35); background: transparent;
+  transition: background 0.2s, border-color 0.25s, transform 0.18s;
+}
+.pin-dot.filled { background: var(--gold); border-color: var(--gold); transform: scale(1.15); }
+
+.pin-keypad {
+  display: grid; grid-template-columns: repeat(3, 64px); gap: 0.65rem;
+  opacity: 0; animation: revealUp 0.9s ease 1.05s forwards;
+}
+.pin-key {
+  width: 64px; height: 64px; border-radius: 50%;
+  border: 1px solid rgba(196,164,90,0.15);
+  background: rgba(255,255,255,0.03);
+  color: var(--white);
+  font-family: var(--serif); font-size: 1.4rem; font-weight: 300;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: background 0.18s, border-color 0.18s, transform 0.12s;
+  -webkit-tap-highlight-color: transparent;
+}
+.pin-key:hover { background: rgba(196,164,90,0.08); border-color: rgba(196,164,90,0.35); }
+.pin-key.pressed { background: rgba(196,164,90,0.14); border-color: rgba(196,164,90,0.5); transform: scale(0.92); }
+.pin-key.key-empty { border: none; background: transparent; pointer-events: none; }
+.pin-key.key-del { font-family: var(--sans); font-size: 1rem; color: rgba(255,255,255,0.35); }
+
+.pin-error {
+  margin-top: 1.25rem; font-size: 10px; letter-spacing: 2px;
+  color: rgba(220,100,100,0.7); opacity: 0;
+  transition: opacity 0.3s; text-align: center;
+}
+.pin-error.show { opacity: 1; }
+
+/* ═══ PAGE ═══ */
+#page {
+  opacity: 0; transform: translateY(16px);
+  transition: opacity 1.1s ease 0.2s, transform 1.1s ease 0.2s;
+  pointer-events: none;
+}
+#page.revealed { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+/* ═══ HERO ═══ */
+.hero {
+  min-height: 92vh;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--navy-deep);
+  position: relative; overflow: hidden;
+  padding: 80px 32px 60px;
+  isolation: isolate;
+}
+
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 55% 60% at 95% 5%, rgba(196,164,90,0.09) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 40% at 85% 0%, rgba(22,49,88,0.6) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: ''; position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(196,164,90,0.10) 1px, transparent 1px);
+  background-size: 44px 44px; pointer-events: none; opacity: 0.5;
+}
+
+.hero-geo { position: absolute; pointer-events: none; z-index: 0; }
+.hero-geo--ring {
+  width: 400px; height: 400px; border-radius: 50%;
+  border: 1px solid rgba(196,164,90,0.06);
+  top: -120px; right: -80px;
+  animation: geoFloat 20s ease-in-out infinite;
+}
+.hero-geo--ring2 {
+  width: 280px; height: 280px; border-radius: 50%;
+  border: 1px solid rgba(196,164,90,0.04);
+  bottom: -60px; left: -60px;
+  animation: geoFloat 24s ease-in-out infinite reverse;
+}
+.hero-geo--line {
+  width: 1px; height: 160px;
+  background: linear-gradient(180deg, transparent, rgba(196,164,90,0.15), transparent);
+  top: 10%; left: 12%;
+  animation: geoFloat 16s ease-in-out infinite;
+}
+.hero-geo--diamond {
+  width: 14px; height: 14px;
+  border: 1px solid rgba(196,164,90,0.12);
+  transform: rotate(45deg);
+  top: 25%; right: 18%;
+  animation: geoPulse 6s ease-in-out infinite;
+}
+
+.hero-inner {
+  position: relative; z-index: 1;
+  max-width: 760px; text-align: center;
+}
+
+.hero-overline {
+  font-size: 10px; font-weight: 600; letter-spacing: 6px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 28px;
+  opacity: 0; animation: revealUp 1s cubic-bezier(0.22,1,0.36,1) 0.2s forwards;
+}
+
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(2.8rem, 7vw, 5rem);
+  font-weight: 300; line-height: 1.0;
+  color: var(--white); margin-bottom: 24px; letter-spacing: -0.02em;
+  opacity: 0; animation: revealUp 1s cubic-bezier(0.22,1,0.36,1) 0.4s forwards;
+}
+.hero-title em {
+  font-style: italic; font-weight: 400;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+.hero-divider {
+  width: 48px; height: 1px; background: var(--gold);
+  margin: 0 auto 24px;
+  opacity: 0; animation: revealUp 1s ease 0.55s forwards;
+}
+
+.hero-desc {
+  font-size: 15px; font-weight: 300; color: var(--muted);
+  max-width: 520px; margin: 0 auto 0;
+  line-height: 1.85; letter-spacing: 0.3px;
+  opacity: 0; animation: revealUp 1s cubic-bezier(0.22,1,0.36,1) 0.65s forwards;
+}
+
+.hero-scroll {
+  position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+  z-index: 1; opacity: 0; animation: revealUp 1s ease 1.2s forwards;
+}
+.hero-scroll span {
+  display: block; width: 1px; height: 40px;
+  background: linear-gradient(180deg, var(--gold), transparent);
+  margin: 0 auto;
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+/* ═══ NAV ═══ */
+.sticky-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(5,13,26,0.94);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--rule);
+  padding: 0 24px;
+}
+.nav-inner {
+  max-width: 900px; margin: 0 auto;
+  display: flex; justify-content: center;
+  overflow-x: auto; scrollbar-width: none;
+}
+.nav-inner::-webkit-scrollbar { display: none; }
+.nav-link {
+  font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--muted); text-decoration: none;
+  padding: 18px 20px; white-space: nowrap;
+  position: relative; transition: color 0.3s ease;
+}
+.nav-link::after {
+  content: ''; position: absolute; bottom: 0;
+  left: 20px; right: 20px; height: 2px;
+  background: var(--gold); transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+.nav-link:hover, .nav-link.active { color: var(--white); }
+.nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
+
+/* ═══ MAIN LAYOUT ═══ */
+.main { max-width: 900px; margin: 0 auto; padding: 0 32px; }
+
+.section { padding: 60px 0; border-bottom: 1px solid var(--rule); }
+.section:last-child { border-bottom: none; }
+
+.section-overline {
+  font-size: 9px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 12px; display: block;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 300; color: var(--white);
+  line-height: 1.2; margin-bottom: 32px;
+  position: relative; padding-bottom: 24px;
+}
+.section-title::after {
+  content: ''; position: absolute; bottom: 0; left: 0;
+  width: 36px; height: 1px; background: var(--gold);
+}
+.section-title em { font-style: italic; color: var(--gold-light); }
+
+/* ═══ ORNAMENT ═══ */
+.ornament {
+  display: flex; align-items: center; justify-content: center;
+  gap: 16px; padding: 8px 0;
+}
+.ornament-line { width: 60px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-line)); }
+.ornament-line:last-child { background: linear-gradient(90deg, var(--gold-line), transparent); }
+.ornament-diamond { width: 5px; height: 5px; background: var(--gold); transform: rotate(45deg); opacity: 0.5; }
+
+/* ═══ PHASE BLOCKS ═══ */
+.phase-entry {
+  display: grid; grid-template-columns: 52px 1fr;
+  padding: 40px 0; border-bottom: 1px solid var(--rule);
+  opacity: 0; transform: translateY(20px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.phase-entry.visible { opacity: 1; transform: translateY(0); }
+.phase-entry:last-child { border-bottom: none; }
+
+.phase-roman {
+  font-family: var(--serif); font-size: 12px; font-style: italic;
+  color: var(--gold); letter-spacing: 1px; padding-top: 4px;
+}
+
+.phase-main { padding-left: 32px; border-left: 1px solid var(--rule); }
+
+.phase-name {
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 400; color: var(--white);
+  line-height: 1.2; margin-bottom: 20px;
+}
+.phase-name em { font-style: italic; font-weight: 300; color: var(--gold-light); }
+
+/* ═══ SENTENCE ROWS ═══ */
+.sentence-group { display: flex; flex-direction: column; }
+
+.sentence-row {
+  display: grid; grid-template-columns: 80px 1fr;
+  gap: 1rem; padding: 12px 14px;
+  transition: background 0.18s; border-radius: 2px;
+}
+.sentence-row:hover { background: rgba(196,164,90,0.05); }
+
+.s-type {
+  font-size: 9px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+  padding-top: 4px;
+}
+.sentence-row.aff .s-type { color: rgba(196,164,90,0.45); }
+.sentence-row.q   .s-type { color: rgba(196,164,90,0.9); }
+.sentence-row.neg .s-type { color: rgba(200,130,130,0.6); }
+
+.s-text {
+  font-family: var(--serif); font-size: 1.12rem; font-weight: 400;
+  color: var(--cream); line-height: 1.55;
+}
+
+.aux {
+  font-weight: 600; font-style: normal;
+  background: rgba(196,164,90,0.15);
+  color: var(--gold-pale);
+  padding: 0.04em 0.28em; border-radius: 2px;
+}
+.aux-does {
+  font-weight: 600; font-style: normal;
+  background: rgba(196,164,90,0.08);
+  color: var(--gold-light);
+  padding: 0.04em 0.28em; border-radius: 2px;
+}
+.strike { text-decoration: line-through; opacity: 0.3; }
+
+/* ═══ GOLDEN RULE ═══ */
+.golden-rule {
+  background: linear-gradient(135deg, var(--navy-mid), var(--navy-light));
+  border: 1px solid var(--gold-line);
+  padding: 36px 40px; margin: 32px 0;
+  position: relative; overflow: hidden;
+}
+.golden-rule::before {
+  content: '"'; font-family: var(--serif); font-size: 9rem; line-height: 1;
+  color: rgba(196,164,90,0.07);
+  position: absolute; right: 20px; top: -8px; pointer-events: none;
+}
+.golden-rule::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 2px; background: linear-gradient(90deg, var(--gold), transparent);
+}
+.gr-label {
+  font-size: 9px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 14px; display: block;
+}
+.gr-text {
+  font-family: var(--serif); font-size: 1.15rem; font-style: italic;
+  color: var(--cream); line-height: 1.75; font-weight: 300;
+}
+.gr-text strong { font-style: normal; font-weight: 600; color: var(--gold-pale); }
+
+/* ═══ QUESTION WORDS ═══ */
+.qw-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1px; background: var(--rule); margin-top: 28px;
+}
+.qw-cell {
+  background: var(--navy-mid); padding: 20px 24px;
+  transition: background 0.2s;
+}
+.qw-cell:hover { background: var(--navy-light); }
+.qw-word { font-family: var(--serif); font-size: 1.15rem; font-weight: 500; color: var(--gold-pale); margin-bottom: 3px; }
+.qw-pt { font-size: 11px; font-weight: 300; color: var(--muted); margin-bottom: 8px; }
+.qw-sub-item { font-size: 11px; font-weight: 300; color: rgba(255,255,255,0.5); display: flex; align-items: baseline; gap: 6px; padding: 2px 0; }
+.qw-sub-item::before { content: '—'; opacity: 0.3; font-size: 10px; }
+.qw-sub-pt { color: var(--muted); font-style: italic; }
+
+/* ═══ DIALOGUE ═══ */
+.dialogue-block {
+  background: rgba(196,164,90,0.04);
+  border-left: 2px solid rgba(196,164,90,0.3);
+  padding: 28px 32px; margin: 24px 0;
+  position: relative;
+}
+.dialogue-block::before {
+  content: '"'; font-family: var(--serif); font-size: 5rem; line-height: 1;
+  color: rgba(196,164,90,0.08);
+  position: absolute; top: 4px; left: 16px; pointer-events: none;
+}
+.d-line { display: grid; grid-template-columns: 40px 1fr; gap: 1rem; margin-bottom: 14px; align-items: start; }
+.d-line:last-child { margin-bottom: 0; }
+.d-speaker { font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); padding-top: 4px; }
+.d-text { font-family: var(--serif); font-size: 1.1rem; color: var(--cream); line-height: 1.6; }
+.pronun { font-size: 11px; color: var(--muted); font-style: italic; margin-left: 6px; }
+
+/* ═══ VERB PILLS ═══ */
+.verb-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.verb-pill {
+  font-family: var(--serif); font-size: 1rem; font-style: italic;
+  color: var(--gold-light);
+  border: 1px solid rgba(196,164,90,0.2);
+  padding: 6px 18px; background: rgba(196,164,90,0.04);
+  transition: all 0.2s; cursor: default;
+}
+.verb-pill:hover { background: rgba(196,164,90,0.1); border-color: rgba(196,164,90,0.4); color: var(--gold-pale); }
+
+/* ═══ ANSWER CARDS ═══ */
+.answer-pair { display: flex; gap: 12px; margin-top: 16px; }
+.answer-card {
+  flex: 1; text-align: center; padding: 18px;
+  font-family: var(--serif); font-size: 1.1rem;
+  background: rgba(196,164,90,0.04);
+  border: 1px solid rgba(196,164,90,0.15);
+  color: var(--cream);
+}
+
+/* ═══ ADENDO ═══ */
+.adendo {
+  border-left: 2px solid rgba(196,164,90,0.2);
+  padding: 20px 24px; margin-top: 20px;
+  background: rgba(196,164,90,0.04);
+}
+.adendo-label { font-size: 9px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; display: block; }
+.adendo-row { display: flex; gap: 32px; flex-wrap: wrap; }
+.adendo-item { font-family: var(--serif); font-size: 1rem; color: var(--cream); line-height: 1.75; }
+.adendo-item strong { font-weight: 600; color: var(--gold-pale); }
+.adendo-item em { font-style: italic; color: var(--muted); font-size: 0.9em; }
+
+/* ═══ QUIZ ═══ */
+#quiz {
+  background: var(--navy-surface);
+  padding: 80px 0; position: relative;
+}
+#quiz::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(196,164,90,0.08) 1px, transparent 1px);
+  background-size: 44px 44px; pointer-events: none; opacity: 0.6;
+}
+.quiz-inner { max-width: 800px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 1; }
+.quiz-header {
+  margin-bottom: 56px; padding-bottom: 40px;
+  border-bottom: 1px solid var(--rule);
+}
+.quiz-header .section-overline { color: rgba(196,164,90,0.6); }
+.quiz-header h2 { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; color: var(--white); line-height: 1.1; margin-bottom: 10px; }
+.quiz-header h2 em { font-style: italic; color: var(--gold-light); }
+.quiz-header p { font-size: 12px; font-weight: 400; letter-spacing: 1px; color: var(--muted); }
+
+.quiz-item { border-top: 1px solid rgba(196,164,90,0.08); padding: 32px 0; }
+.quiz-item:last-of-type { border-bottom: 1px solid rgba(196,164,90,0.08); }
+.q-num { font-size: 9px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: rgba(196,164,90,0.4); margin-bottom: 12px; }
+.q-text { font-family: var(--serif); font-size: 1.15rem; color: var(--cream); margin-bottom: 20px; line-height: 1.5; }
+.q-options { display: flex; flex-direction: column; gap: 7px; }
+.q-option {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 16px; border: 1px solid rgba(196,164,90,0.1);
+  background: rgba(255,255,255,0.02); cursor: pointer;
+  transition: all 0.2s; -webkit-tap-highlight-color: transparent;
+}
+.q-option:hover { background: rgba(196,164,90,0.06); border-color: rgba(196,164,90,0.25); }
+.q-option input[type="radio"] {
+  appearance: none; width: 14px; height: 14px;
+  border: 1px solid rgba(196,164,90,0.35); border-radius: 50%;
+  flex-shrink: 0; cursor: pointer; transition: all 0.2s;
+}
+.q-option input[type="radio"]:checked {
+  border-color: var(--gold); background: var(--gold);
+  box-shadow: inset 0 0 0 3px var(--navy-surface);
+}
+.q-option label { font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.6); cursor: pointer; line-height: 1.45; }
+.q-option.correct { background: rgba(40,90,55,0.2); border-color: rgba(60,140,80,0.4); }
+.q-option.correct label { color: rgba(150,220,150,0.9); }
+.q-option.wrong { background: rgba(100,30,30,0.2); border-color: rgba(150,50,50,0.4); }
+.q-option.wrong label { color: rgba(220,140,140,0.9); }
+.q-feedback { margin-top: 10px; font-size: 13px; font-weight: 300; line-height: 1.6; padding: 10px 16px; display: none; }
+.q-feedback.correct { display: block; color: rgba(140,210,140,0.85); border-left: 2px solid rgba(60,140,80,0.5); }
+.q-feedback.incorrect { display: block; color: rgba(210,140,140,0.85); border-left: 2px solid rgba(150,50,50,0.4); }
+
+.quiz-submit-wrap { text-align: center; margin-top: 52px; }
+.quiz-submit {
+  font-family: var(--sans); font-size: 10px; font-weight: 700;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  background: var(--gold); color: var(--navy-deep);
+  border: none; padding: 18px 56px;
+  cursor: pointer; transition: background 0.25s, transform 0.18s, box-shadow 0.25s;
+}
+.quiz-submit:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(196,164,90,0.3); }
+
+.quiz-score {
+  display: none; margin-top: 48px;
+  background: rgba(196,164,90,0.05);
+  border: 1px solid rgba(196,164,90,0.15);
+  padding: 52px; text-align: center;
+}
+.quiz-score.show { display: block; }
+.score-num { font-family: var(--serif); font-size: 5rem; font-weight: 300; color: var(--gold); line-height: 1; margin-bottom: 6px; }
+.score-of { font-size: 9px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; display: block; }
+.score-msg { font-family: var(--serif); font-size: 1.15rem; font-style: italic; color: var(--cream); line-height: 1.7; }
+
+/* ═══ MORE / FOOTER ═══ */
+.more-section {
+  background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
+  padding: 80px 32px;
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 40px; flex-wrap: wrap;
+  border-top: 1px solid var(--rule);
+  position: relative; overflow: hidden;
+}
+.more-section::before {
+  content: ''; position: absolute; top: -40%; right: -8%;
+  width: 260px; height: 260px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(196,164,90,0.06) 0%, transparent 65%);
+  pointer-events: none;
+}
+.more-left { font-family: var(--serif); font-size: clamp(1.3rem, 2.5vw, 1.9rem); font-weight: 300; line-height: 1.45; color: var(--white); max-width: 380px; }
+.more-left em { font-style: italic; color: var(--gold-light); }
+.more-links { display: flex; flex-direction: column; gap: 16px; position: relative; z-index: 1; }
+.btn-more {
+  display: inline-flex; align-items: center; gap: 14px;
+  font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--white); text-decoration: none;
+  padding-bottom: 4px; border-bottom: 1px solid rgba(196,164,90,0.25);
+  transition: color 0.25s, border-color 0.25s;
+}
+.btn-more:hover { color: var(--gold-light); border-color: var(--gold-light); }
+.btn-more.secondary { color: var(--muted); border-bottom-color: rgba(196,164,90,0.1); }
+.btn-more.secondary:hover { color: rgba(255,255,255,0.65); border-bottom-color: rgba(196,164,90,0.3); }
+.btn-arrow { transition: transform 0.25s; }
+.btn-more:hover .btn-arrow { transform: translateX(4px); }
+
+footer {
+  background: var(--navy-deep);
+  text-align: center; padding: 44px 24px;
+  border-top: 1px solid var(--rule); position: relative;
+}
+footer::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.25;
+}
+.footer-brand { font-family: var(--serif); font-size: 1.1rem; color: var(--gold); margin-bottom: 6px; letter-spacing: 1px; }
+.footer-copy { font-size: 10.5px; color: rgba(255,255,255,0.18); letter-spacing: 0.5px; }
+
+/* ═══ ANIMATIONS ═══ */
+@keyframes revealUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes geoFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
+@keyframes geoPulse {
+  0%,100% { opacity: 0.5; transform: rotate(45deg) scale(1); }
+  50% { opacity: 1; transform: rotate(45deg) scale(1.3); }
+}
+@keyframes scrollPulse {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  50.01% { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+@keyframes shake {
+  0%,100%{ transform: translateX(0); }
+  20%{ transform: translateX(-7px); }
+  40%{ transform: translateX(7px); }
+  60%{ transform: translateX(-5px); }
+  80%{ transform: translateX(5px); }
+}
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 768px) {
+  .hero { min-height: 80vh; padding: 60px 20px 40px; }
+  .hero-geo--ring, .hero-geo--ring2 { display: none; }
+  .hero-scroll { display: none; }
+  .main { padding: 0 20px; }
+  .section { padding: 48px 0; }
+  .phase-entry { grid-template-columns: 40px 1fr; }
+  .phase-main { padding-left: 20px; }
+  .sentence-row { grid-template-columns: 64px 1fr; }
+  .quiz-inner { padding: 0 20px; }
+  .qw-grid { grid-template-columns: 1fr; }
+  .more-section { flex-direction: column; align-items: flex-start; padding: 60px 20px; }
+  footer { padding: 36px 20px; }
+  .nav-link { padding: 16px 14px; font-size: 9px; }
+  .adendo-row { flex-direction: column; gap: 16px; }
+  .answer-pair { flex-direction: column; }
+}
+
+/* ═══ SIDE NAV ═══ */
+.side-nav-toggle {
+  position: fixed;
+  top: 32px; left: 28px;
+  z-index: 200;
+  width: 40px; height: 40px;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center; gap: 5px;
+  cursor: pointer;
+  background: none; border: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.side-nav-toggle span {
+  display: block;
+  width: 24px; height: 1px;
+  background: var(--gold);
+  transition: transform 0.5s cubic-bezier(0.22,1,0.36,1),
+              opacity 0.4s ease,
+              width 0.4s cubic-bezier(0.22,1,0.36,1);
+  transform-origin: center;
+}
+
+.side-nav-toggle span:nth-child(2) { width: 16px; }
+
+.side-nav-toggle.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); width: 24px; }
+.side-nav-toggle.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.side-nav-toggle.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); width: 24px; }
+
+/* Overlay */
+.side-nav-overlay {
+  position: fixed; inset: 0;
+  z-index: 149;
+  background: rgba(5,13,26,0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.6s cubic-bezier(0.22,1,0.36,1);
+}
+.side-nav-overlay.show { opacity: 1; pointer-events: auto; }
+
+/* Panel */
+.side-nav {
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  z-index: 150;
+  width: 280px;
+  background: var(--navy-deep);
+  border-right: 1px solid rgba(196,164,90,0.1);
+  transform: translateX(-100%);
+  transition: transform 0.65s cubic-bezier(0.22,1,0.36,1);
+  display: flex; flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.side-nav::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(196,164,90,0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none; opacity: 0.5;
+}
+
+.side-nav::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  opacity: 0.4;
+}
+
+.side-nav.open { transform: translateX(0); }
+
+.side-nav-header {
+  position: relative; z-index: 1;
+  padding: 36px 32px 28px;
+  border-bottom: 1px solid rgba(196,164,90,0.1);
+}
+
+.side-nav-brand {
+  font-family: var(--sans);
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 4px; text-transform: uppercase;
+  color: var(--gold);
+  display: block; margin-bottom: 6px;
+}
+
+.side-nav-subtitle {
+  font-family: var(--serif);
+  font-size: 1.1rem; font-weight: 300;
+  font-style: italic;
+  color: rgba(255,255,255,0.5);
+}
+
+.side-nav-links {
+  position: relative; z-index: 1;
+  flex: 1; padding: 20px 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.side-nav-links::-webkit-scrollbar { display: none; }
+
+.side-nav-link {
+  display: flex; align-items: center; gap: 16px;
+  padding: 14px 32px;
+  text-decoration: none;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  position: relative;
+  transition: color 0.3s ease, background 0.3s ease;
+  border-left: 2px solid transparent;
+}
+
+.side-nav-link::before {
+  content: '';
+  position: absolute; right: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.4s cubic-bezier(0.22,1,0.36,1);
+}
+
+.side-nav-link:hover { color: var(--white); background: rgba(196,164,90,0.05); }
+.side-nav-link:hover::before { width: 20px; }
+.side-nav-link.active { color: var(--gold); border-left-color: var(--gold); background: rgba(196,164,90,0.06); }
+.side-nav-link.active::before { width: 20px; }
+
+.side-nav-link-num {
+  font-family: var(--serif);
+  font-size: 11px; font-style: italic;
+  color: rgba(196,164,90,0.35);
+  min-width: 16px;
+  transition: color 0.3s ease;
+}
+.side-nav-link:hover .side-nav-link-num,
+.side-nav-link.active .side-nav-link-num { color: var(--gold); }
+
+.side-nav-divider {
+  margin: 8px 32px;
+  height: 1px;
+  background: rgba(196,164,90,0.08);
+}
+
+.side-nav-footer {
+  position: relative; z-index: 1;
+  padding: 24px 32px;
+  border-top: 1px solid rgba(196,164,90,0.08);
+}
+
+.side-nav-footer-text {
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(255,255,255,0.15);
+}
+
+/* Logo in top-left (always visible) */
+.top-brand {
+  position: fixed;
+  top: 32px; left: 80px;
+  z-index: 199;
+  font-family: var(--sans);
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 4px; text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+}
+
+.side-nav.open ~ * .top-brand,
+body.nav-open .top-brand { opacity: 0 !important; }
+
+/* Staggered link entrance animation */
+.side-nav.open .side-nav-link {
+  animation: linkReveal 0.5s cubic-bezier(0.22,1,0.36,1) both;
+}
+.side-nav.open .side-nav-link:nth-child(1) { animation-delay: 0.12s; }
+.side-nav.open .side-nav-link:nth-child(2) { animation-delay: 0.18s; }
+.side-nav.open .side-nav-link:nth-child(3) { animation-delay: 0.24s; }
+.side-nav.open .side-nav-link:nth-child(4) { animation-delay: 0.30s; }
+.side-nav.open .side-nav-link:nth-child(5) { animation-delay: 0.36s; }
+.side-nav.open .side-nav-link:nth-child(6) { animation-delay: 0.42s; }
+.side-nav.open .side-nav-link:nth-child(7) { animation-delay: 0.48s; }
+.side-nav.open .side-nav-link:nth-child(8) { animation-delay: 0.52s; }
+
+@keyframes linkReveal {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+
+/* ═══ HERO BOTTOM LINE ═══ */
+.hero-rule { display: none; }
+.hero::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%, rgba(196,164,90,0.2) 10%,
+    rgba(196,164,90,0.75) 35%, rgba(196,164,90,1) 50%,
+    rgba(196,164,90,0.75) 65%, rgba(196,164,90,0.2) 90%,
+    transparent 100%);
+  z-index: 5;
+}
+</style>
+</head>
+<body>
+
+<!-- PIN -->
+<div id="pin-screen">
+  <div class="pin-inner">
+    <p class="pin-overline">Instituto MD Talk</p>
+    <h2 class="pin-title">Prepositions<br><em>of Time</em></h2>
+    <div class="pin-divider"></div>
+    <p class="pin-sub">Grammar Foundation · A2–B1</p>
+    <p class="pin-label">Enter access PIN</p>
+    <div class="pin-dots">
+      <div class="pin-dot" id="d0"></div><div class="pin-dot" id="d1"></div>
+      <div class="pin-dot" id="d2"></div><div class="pin-dot" id="d3"></div>
+    </div>
+    <div class="pin-keypad">
+      <button class="pin-key" data-v="1">1</button><button class="pin-key" data-v="2">2</button><button class="pin-key" data-v="3">3</button>
+      <button class="pin-key" data-v="4">4</button><button class="pin-key" data-v="5">5</button><button class="pin-key" data-v="6">6</button>
+      <button class="pin-key" data-v="7">7</button><button class="pin-key" data-v="8">8</button><button class="pin-key" data-v="9">9</button>
+      <button class="pin-key key-empty"></button><button class="pin-key" data-v="0">0</button><button class="pin-key key-del" data-v="del">⌫</button>
+    </div>
+    <p class="pin-error" id="pin-error">Incorrect PIN. Please try again.</p>
+  </div>
+</div>
+
+<div id="page">
+
+
+<!-- SIDE NAV TOGGLE -->
+<button class="side-nav-toggle" id="navToggle" onclick="toggleNav()">
+  <span></span><span></span><span></span>
+</button>
+
+<!-- OVERLAY -->
+<div class="side-nav-overlay" id="navOverlay" onclick="closeNav()"></div>
+
+<!-- SIDE NAV -->
+<div class="side-nav" id="sideNav">
+  <div class="side-nav-header">
+    <span class="side-nav-brand">MD Talk</span>
+    <span class="side-nav-subtitle">Prepositions of Time</span>
+  </div>
+  <nav class="side-nav-links">
+    <a href="#intro" class="side-nav-link" onclick="closeNav()">
+      <span class="side-nav-link-num">★</span>Visão Geral
+    </a>
+    <a href="#on" class="side-nav-link" onclick="closeNav()">
+      <span class="side-nav-link-num">I</span>ON
+    </a>
+    <a href="#in" class="side-nav-link" onclick="closeNav()">
+      <span class="side-nav-link-num">II</span>IN
+    </a>
+    <a href="#at" class="side-nav-link" onclick="closeNav()">
+      <span class="side-nav-link-num">III</span>AT
+    </a>
+    <div class="side-nav-divider"></div>
+    <a href="#comparison" class="side-nav-link" onclick="closeNav()">
+      <span class="side-nav-link-num">—</span>Comparação
+    </a>
+    <a href="#practice" class="side-nav-link" onclick="closeNav()">
+      <span class="side-nav-link-num">—</span>Prática
+    </a>
+    <a href="#quiz" class="side-nav-link" onclick="closeNav()">
+      <span class="side-nav-link-num">—</span>Quiz
+    </a>
+  </nav>
+  <div class="side-nav-footer">
+    <span class="side-nav-footer-text">Grammar Foundation · A1–A2</span>
+  </div>
+</div>
+
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-geo hero-geo--ring"></div>
+  <div class="hero-geo hero-geo--ring2"></div>
+  <div class="hero-geo hero-geo--line"></div>
+  <div class="hero-geo hero-geo--diamond"></div>
+  <div class="hero-inner">
+    <p class="hero-overline">Instituto MD Talk · Grammar Foundation · A2–B1</p>
+    <h1 class="hero-title">Prepositions<br><em>of Time.</em></h1>
+    <div class="hero-divider"></div>
+    <p class="hero-desc">ON, IN e AT — três preposições, regras precisas, uso natural. A chave para falar sobre tempo com clareza e precisão em inglês.</p>
+  </div>
+  <div class="hero-scroll"><span></span></div>
+  <div class="hero-rule"></div>
+</header>
+<main class="main">
+
+  <!-- INTRO -->
+  <section class="section" id="intro">
+    <span class="section-overline">Sobre as Prepositions of Time</span>
+    <h2 class="section-title">ON, IN e AT — <em>como pensar sobre cada uma</em></h2>
+    <div class="phase-entry" data-reveal>
+      <div class="phase-roman">—</div>
+      <div class="phase-main">
+        <p style="font-size:15px;font-weight:300;color:var(--muted);line-height:1.9;margin-bottom:20px;">As três preposições de tempo em inglês — <strong style="color:var(--cream);font-weight:500;">ON, IN e AT</strong> — seguem uma lógica visual muito clara. Pense em três tipos de referência temporal: o <strong style="color:var(--cream);font-weight:500;">calendário</strong>, o <strong style="color:var(--cream);font-weight:500;">bloco de tempo</strong> e o <strong style="color:var(--cream);font-weight:500;">ponto exato</strong>. Cada preposição corresponde a um desses tipos.</p>
+        <div class="golden-rule">
+          <span class="gr-label">A Lógica das Três Preposições</span>
+          <p class="gr-text"><strong>ON</strong> → Calendário: datas, dias, ocasiões específicas.<br><strong>IN</strong> → Bloco de tempo: períodos, meses, anos, estações.<br><strong>AT</strong> → Agulha no tempo: horas, momentos precisos.</p>
+          <div style="display:flex;gap:16px;margin-top:24px;flex-wrap:wrap;">
+            <div style="flex:1;min-width:140px;background:rgba(196,164,90,0.08);border:1px solid rgba(196,164,90,0.2);padding:16px 20px;text-align:center;">
+              <div style="font-family:var(--serif);font-size:2rem;font-weight:300;color:var(--gold);margin-bottom:4px;">ON</div>
+              <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);">Calendário</div>
+            </div>
+            <div style="flex:1;min-width:140px;background:rgba(196,164,90,0.08);border:1px solid rgba(196,164,90,0.2);padding:16px 20px;text-align:center;">
+              <div style="font-family:var(--serif);font-size:2rem;font-weight:300;color:var(--gold);margin-bottom:4px;">IN</div>
+              <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);">Bloco de Tempo</div>
+            </div>
+            <div style="flex:1;min-width:140px;background:rgba(196,164,90,0.08);border:1px solid rgba(196,164,90,0.2);padding:16px 20px;text-align:center;">
+              <div style="font-family:var(--serif);font-size:2rem;font-weight:300;color:var(--gold);margin-bottom:4px;">AT</div>
+              <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);">Agulha no Tempo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ON -->
+  <section class="section" id="on">
+    <span class="section-overline">Preposition I</span>
+    <h2 class="section-title">ON — <em>Calendário</em></h2>
+    <div class="phase-entry" data-reveal>
+      <div class="phase-roman">I</div>
+      <div class="phase-main">
+        <h3 class="phase-name">ON → dias, datas e ocasiões específicas do calendário</h3>
+        <p style="font-size:13px;font-weight:300;color:var(--muted);margin-bottom:20px;">Use <strong style="color:var(--gold-pale);">ON</strong> quando você puder "apontar" para um dia específico no calendário — um dia da semana, uma data, um feriado com "Day" no nome, um aniversário.</p>
+        <div class="adendo">
+          <span class="adendo-label">Quando usar ON</span>
+          <div class="adendo-row">
+            <div class="adendo-item"><strong>Dias da semana</strong><br><em>on Monday · on Friday · on Mondays (plural)</em></div>
+            <div class="adendo-item"><strong>Dia + período</strong><br><em>on Monday morning · on Friday afternoon</em></div>
+            <div class="adendo-item"><strong>Datas específicas</strong><br><em>on the 6th of April · on April 6th</em></div>
+            <div class="adendo-item"><strong>Feriados com "Day"</strong><br><em>on Christmas Day · on New Year's Day</em></div>
+            <div class="adendo-item"><strong>Aniversários e ocasiões</strong><br><em>on my birthday · on my graduation day</em></div>
+            <div class="adendo-item"><strong>Holidays (dias específicos)</strong><br><em>on a holiday · on a public holiday</em></div>
+          </div>
+        </div>
+        <div class="sentence-group" style="margin-top:20px;">
+          <div class="sentence-row aff"><span class="s-type">ON + dia</span><span class="s-text">The surgery is scheduled <span class="aux">on</span> Monday.</span></div>
+          <div class="sentence-row aff"><span class="s-type">ON + data</span><span class="s-text">She was admitted <span class="aux">on</span> the 6th of April.</span></div>
+          <div class="sentence-row aff"><span class="s-type">ON + dia e período</span><span class="s-text">We have rounds <span class="aux">on</span> Monday morning.</span></div>
+          <div class="sentence-row aff"><span class="s-type">ON + ocasião</span><span class="s-type2">She called me <span class="aux">on</span> Christmas Day.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IN -->
+  <section class="section" id="in">
+    <span class="section-overline">Preposition II</span>
+    <h2 class="section-title">IN — <em>Blocos de Tempo</em></h2>
+    <div class="phase-entry" data-reveal>
+      <div class="phase-roman">II</div>
+      <div class="phase-main">
+        <h3 class="phase-name">IN → períodos, meses, anos, estações — informação não específica</h3>
+        <p style="font-size:13px;font-weight:300;color:var(--muted);margin-bottom:20px;">Use <strong style="color:var(--gold-pale);">IN</strong> para blocos amplos de tempo — quando a referência é um período, não um ponto. Pense em "dentro de" um intervalo de tempo.</p>
+        <div class="adendo">
+          <span class="adendo-label">Quando usar IN</span>
+          <div class="adendo-row">
+            <div class="adendo-item"><strong>Anos</strong><br><em>in 2018 · in 1985 · in 2024</em></div>
+            <div class="adendo-item"><strong>Meses</strong><br><em>in April · in January · in December</em></div>
+            <div class="adendo-item"><strong>Estações do ano</strong><br><em>in summer · in winter · in spring</em></div>
+            <div class="adendo-item"><strong>Períodos do dia</strong><br><em>in the morning · in the afternoon · in the evening</em><br><span style="font-size:11px;color:rgba(196,164,90,0.6);">⚠️ Exceção: AT night (sem "the")</span></div>
+            <div class="adendo-item"><strong>Décadas e séculos</strong><br><em>in the 1990s · in the 21st century</em></div>
+          </div>
+        </div>
+        <div class="sentence-group" style="margin-top:20px;">
+          <div class="sentence-row aff"><span class="s-type">IN + ano</span><span class="s-text">She finished her residency <span class="aux">in</span> 2020.</span></div>
+          <div class="sentence-row aff"><span class="s-type">IN + mês</span><span class="s-text">The conference takes place <span class="aux">in</span> April.</span></div>
+          <div class="sentence-row aff"><span class="s-type">IN + estação</span><span class="s-text">We travelled to the congress <span class="aux">in</span> summer.</span></div>
+          <div class="sentence-row aff"><span class="s-type">IN + período</span><span class="s-text">I usually see patients <span class="aux">in</span> the morning.</span></div>
+        </div>
+        <div class="adendo" style="margin-top:20px;">
+          <span class="adendo-label">Atenção — Exceção importante</span>
+          <div class="adendo-row">
+            <div class="adendo-item"><strong>AT night</strong> — não "in the night"<br><em>"I don't work <strong>at</strong> night." &nbsp;✓</em><br><em>"I don't work <strong>in the</strong> night." &nbsp;✗</em></div>
+            <div class="adendo-item"><strong>IN the morning / afternoon / evening</strong><br><em>Nesses casos, o "the" é obrigatório.</em></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AT -->
+  <section class="section" id="at">
+    <span class="section-overline">Preposition III</span>
+    <h2 class="section-title">AT — <em>Agulha no Tempo</em></h2>
+    <div class="phase-entry" data-reveal>
+      <div class="phase-roman">III</div>
+      <div class="phase-main">
+        <h3 class="phase-name">AT → horas e momentos precisos — informação específica</h3>
+        <p style="font-size:13px;font-weight:300;color:var(--muted);margin-bottom:20px;">Use <strong style="color:var(--gold-pale);">AT</strong> para pontos precisos no tempo — como uma agulha em um relógio. É a preposição mais específica das três.</p>
+        <div class="adendo">
+          <span class="adendo-label">Quando usar AT</span>
+          <div class="adendo-row">
+            <div class="adendo-item"><strong>Horas exatas</strong><br><em>at 7pm · at 6 o'clock · at 9:30</em></div>
+            <div class="adendo-item"><strong>Refeições e intervalos</strong><br><em>at lunchtime · at breakfast · at dinnertime</em></div>
+            <div class="adendo-item"><strong>Momentos precisos</strong><br><em>at midnight · at noon · at dawn · at sunset</em></div>
+            <div class="adendo-item"><strong>Night e weekend</strong><br><em>at night · at the weekend</em><br><span style="font-size:11px;color:rgba(196,164,90,0.6);">Weekend: AT (UK) / ON (US)</span></div>
+            <div class="adendo-item"><strong>Christmas e festas (geral)</strong><br><em>at Christmas · at Easter · at New Year's</em><br><span style="font-size:11px;color:rgba(196,164,90,0.6);">Sem "Day": AT Christmas (período)</span></div>
+          </div>
+        </div>
+        <div class="sentence-group" style="margin-top:20px;">
+          <div class="sentence-row aff"><span class="s-type">AT + hora</span><span class="s-text">The operation starts <span class="aux">at</span> 7pm.</span></div>
+          <div class="sentence-row aff"><span class="s-type">AT + refeição</span><span class="s-text">We discuss the case <span class="aux">at</span> lunchtime.</span></div>
+          <div class="sentence-row aff"><span class="s-type">AT + momento</span><span class="s-text">The patient arrived <span class="aux">at</span> midnight.</span></div>
+          <div class="sentence-row aff"><span class="s-type">AT + night</span><span class="s-text">She doesn't work <span class="aux">at</span> night.</span></div>
+          <div class="sentence-row aff"><span class="s-type">AT + Christmas</span><span class="s-text">What do you do <span class="aux">at</span> Christmas?</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARISON -->
+  <section class="section" id="comparison">
+    <span class="section-overline">Comparação</span>
+    <h2 class="section-title">ON vs. IN vs. AT — <em>lado a lado</em></h2>
+    <div class="phase-entry" data-reveal>
+      <div class="phase-roman">—</div>
+      <div class="phase-main">
+        <h3 class="phase-name">Christmas — <em>um caso que ilustra as três preposições</em></h3>
+        <p style="font-size:13px;font-weight:300;color:var(--muted);margin-bottom:16px;">A palavra "Christmas" com diferentes preposições mostra exatamente a lógica do sistema:</p>
+        <div class="sentence-group">
+          <div class="sentence-row aff"><span class="s-type">AT</span><span class="s-text">What do you do <span class="aux">at</span> Christmas? <span class="pronun">— período, a festividade como um todo</span></span></div>
+          <div class="sentence-row aff"><span class="s-type">ON</span><span class="s-text">She always calls me <span class="aux">on</span> Christmas Day. <span class="pronun">— o dia 25 no calendário</span></span></div>
+          <div class="sentence-row aff"><span class="s-type">IN</span><span class="s-text">We travel every year <span class="aux">in</span> December. <span class="pronun">— o mês</span></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-entry" data-reveal>
+      <div class="phase-roman">—</div>
+      <div class="phase-main">
+        <h3 class="phase-name">Tabela de referência rápida</h3>
+        <div class="adendo">
+          <span class="adendo-label">Resumo Visual</span>
+          <div class="adendo-row">
+            <div class="adendo-item">
+              <strong style="font-size:1.2rem;color:var(--gold);">ON</strong><br>
+              <em>Monday · Tuesday<br>6th of April<br>Monday morning<br>Christmas Day<br>my birthday<br>a holiday</em>
+            </div>
+            <div class="adendo-item">
+              <strong style="font-size:1.2rem;color:var(--gold);">IN</strong><br>
+              <em>2020 · April · summer<br>the morning<br>the afternoon<br>the evening<br>the 1990s<br>winter</em>
+            </div>
+            <div class="adendo-item">
+              <strong style="font-size:1.2rem;color:var(--gold);">AT</strong><br>
+              <em>7pm · midnight · noon<br>lunchtime · dinnertime<br>night · the weekend<br>Christmas · Easter<br>dawn · sunset</em>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRACTICE -->
+  <section class="section" id="practice">
+    <span class="section-overline">Prática & Contexto</span>
+    <h2 class="section-title">Exemplos em Contexto Médico</h2>
+
+    <div class="phase-entry" data-reveal>
+      <div class="phase-roman">—</div>
+      <div class="phase-main">
+        <h3 class="phase-name">A médica — <em>rotina com as três preposições</em></h3>
+        <div class="dialogue-block">
+          <div class="d-line"><span class="d-speaker">—</span><span class="d-text">Dr. Silva was born <span class="aux">in</span> 1985. She graduated <span class="aux">in</span> 2010 and completed her residency <span class="aux">in</span> 2013.</span></div>
+          <div class="d-line"><span class="d-speaker">—</span><span class="d-text">She works <span class="aux">on</span> Mondays, Wednesdays and Fridays. <span class="aux">On</span> Monday mornings, she sees outpatients. She doesn't work <span class="aux">at</span> night or <span class="aux">at</span> the weekend.</span></div>
+          <div class="d-line"><span class="d-speaker">—</span><span class="d-text">Her most important conference is always <span class="aux">in</span> April. She usually leaves <span class="aux">at</span> 7pm and arrives home <span class="aux">at</span> lunchtime <span class="aux">on</span> Saturdays when she is on call.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-entry" data-reveal>
+      <div class="phase-roman">—</div>
+      <div class="phase-main">
+        <h3 class="phase-name">Perguntas comuns no dia a dia</h3>
+        <div class="sentence-group">
+          <div class="sentence-row q"><span class="s-type">( ? )</span><span class="s-text">When were you born? — I was born <span class="aux">in</span> 1985, <span class="aux">on</span> the 12th of June.</span></div>
+          <div class="sentence-row q"><span class="s-type">( ? )</span><span class="s-text">What time does the surgery start? — <span class="aux">At</span> 8am.</span></div>
+          <div class="sentence-row q"><span class="s-type">( ? )</span><span class="s-text">When is the conference? — <span class="aux">In</span> October, <span class="aux">on</span> the 15th.</span></div>
+          <div class="sentence-row q"><span class="s-type">( ? )</span><span class="s-text">Do you work <span class="aux">at</span> night? — No, only <span class="aux">in</span> the morning and afternoon.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-entry" data-reveal>
+      <div class="phase-roman">+</div>
+      <div class="phase-main">
+        <h3 class="phase-name">Armadilhas comuns — <em>erros frequentes</em></h3>
+        <div class="adendo">
+          <span class="adendo-label">Atenção</span>
+          <div class="adendo-row">
+            <div class="adendo-item">
+              <strong>Night sem artigo → AT</strong><br>
+              <em style="color:rgba(150,220,150,0.8);">✓ at night</em><br>
+              <em style="color:rgba(220,140,140,0.7);">✗ in the night (evitar)</em>
+            </div>
+            <div class="adendo-item">
+              <strong>Weekend: AT (UK) / ON (US)</strong><br>
+              <em style="color:rgba(150,220,150,0.8);">✓ at the weekend (UK)</em><br>
+              <em style="color:rgba(150,220,150,0.8);">✓ on weekends (US)</em>
+            </div>
+            <div class="adendo-item">
+              <strong>Christmas vs. Christmas Day</strong><br>
+              <em style="color:rgba(150,220,150,0.8);">✓ at Christmas (período)</em><br>
+              <em style="color:rgba(150,220,150,0.8);">✓ on Christmas Day (o dia 25)</em>
+            </div>
+            <div class="adendo-item">
+              <strong>Dia + período → ON</strong><br>
+              <em style="color:rgba(150,220,150,0.8);">✓ on Monday morning</em><br>
+              <em style="color:rgba(220,140,140,0.7);">✗ in Monday morning</em>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="quiz-inner">
+    <div class="quiz-header">
+      <span class="section-overline">Avaliação</span>
+      <h2>Comprehension <em>Quiz</em></h2>
+      <p>20 questions · Multiple choice · Automatic correction</p>
+    </div>
+    <div id="quiz-questions"></div>
+    <div class="quiz-submit-wrap">
+      <button class="quiz-submit" onclick="submitQuiz()">Submit Answers</button>
+    </div>
+    <div class="quiz-score" id="quiz-score">
+      <div class="score-num" id="score-num">—</div>
+      <span class="score-of">out of 20</span>
+      <p class="score-msg" id="score-msg"></p>
+    </div>
+  </div>
+</section>
+
+<div class="more-section">
+  <div class="more-left">Continue practising.<br><em>More exercises await.</em></div>
+  <div class="more-links">
+    <a href="exercises-prepositions.html" class="btn-more">Access Extra Exercises <span class="btn-arrow">&#8594;</span></a>
+    <a href="https://institutomdtalk.github.io/portaldoaluno/" class="btn-more secondary">Return to Student Portal <span class="btn-arrow">&#8594;</span></a>
+  </div>
+</div>
+
+<footer>
+  <p class="footer-brand">Instituto MD Talk</p>
+  <p class="footer-copy">Prepositions of Time · Grammar Foundation · A2–B1 &nbsp;&#183;&nbsp; 2026</p>
+</footer>
+
+</div><!-- #page -->
+
+<script>
+/* ── PIN ── */
+const CORRECT = '2204';
+let entered = '';
+function updateDots() {
+  for (let i = 0; i < 4; i++) document.getElementById('d'+i).classList.toggle('filled', i < entered.length);
+}
+function shakeError() {
+  const dots = document.querySelector('.pin-dots');
+  dots.style.animation = 'shake 0.45s ease';
+  document.getElementById('pin-error').classList.add('show');
+  setTimeout(() => { document.getElementById('pin-error').classList.remove('show'); dots.style.animation = ''; }, 1800);
+}
+function unlock() {
+  document.getElementById('pin-screen').classList.add('unlocking');
+  setTimeout(() => { document.getElementById('pin-screen').style.display = 'none'; document.getElementById('page').classList.add('revealed'); }, 900);
+}
+document.querySelectorAll('.pin-key').forEach(key => {
+  key.addEventListener('click', () => {
+    const v = key.dataset.v; if (!v) return;
+    key.classList.add('pressed'); setTimeout(() => key.classList.remove('pressed'), 140);
+    if (v === 'del') { entered = entered.slice(0,-1); updateDots(); return; }
+    if (entered.length >= 4) return;
+    entered += v; updateDots();
+    if (entered.length === 4) setTimeout(() => { if (entered === CORRECT) unlock(); else { entered=''; updateDots(); shakeError(); } }, 200);
+  });
+});
+document.addEventListener('keydown', e => {
+  if (document.getElementById('pin-screen').style.display === 'none') return;
+  if (e.key >= '0' && e.key <= '9') document.querySelector(`.pin-key[data-v="${e.key}"]`)?.click();
+  if (e.key === 'Backspace') document.querySelector('.pin-key[data-v="del"]')?.click();
+});
+
+/* ── REVEAL ── */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('[data-reveal]').forEach(el => obs.observe(el));
+
+/* ── ACTIVE NAV ── */
+const navLinks = document.querySelectorAll('.nav-link');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  document.querySelectorAll('section[id]').forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
+  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#'+cur));
+}, { passive: true });
+
+/* ── PARALLAX GEO ── */
+const geos = document.querySelectorAll('.hero-geo');
+window.addEventListener('scroll', () => {
+  if (window.scrollY < window.innerHeight) geos.forEach((g,i) => { g.style.transform = `translateY(${window.scrollY*(0.02+i*0.007)}px)`; });
+}, { passive: true });
+
+/* ── QUIZ ── */
+const questions = [
+  {q:"She was born ___ 1985.",options:["on","in","at","—"],answer:1,feedback:"Usamos IN com anos."},
+  {q:"The meeting is ___ Monday.",options:["in","at","on","—"],answer:2,feedback:"Usamos ON com dias da semana."},
+  {q:"I wake up ___ 6 o'clock.",options:["in","on","at","—"],answer:2,feedback:"Usamos AT com horas específicas."},
+  {q:"We travelled to Europe ___ summer.",options:["on","at","in","—"],answer:2,feedback:"Usamos IN com estações do ano."},
+  {q:"She called me ___ Christmas Day.",options:["in","at","on","—"],answer:2,feedback:"Usamos ON com dias específicos como Christmas Day."},
+  {q:"He doesn't work ___ night.",options:["in","on","at","—"],answer:2,feedback:"Usamos AT com night, lunchtime, noon."},
+  {q:"The conference is ___ April.",options:["on","at","in","—"],answer:2,feedback:"Usamos IN com meses."},
+  {q:"I always rest ___ the weekend.",options:["in","on","at","—"],answer:2,feedback:"Usamos AT com weekend (British English) ou ON com weekends (American English). AT the weekend é a forma mais comum no inglês britânico."},
+  {q:"She was born ___ the morning.",options:["on","at","in","—"],answer:2,feedback:"Usamos IN com períodos do dia: in the morning, in the afternoon, in the evening."},
+  {q:"The pharmacy closes ___ lunchtime.",options:["in","on","at","—"],answer:2,feedback:"Usamos AT com lunchtime — é um ponto específico no tempo."},
+  {q:"My birthday is ___ the 6th of April.",options:["in","at","on","—"],answer:2,feedback:"Usamos ON com datas específicas do calendário."},
+  {q:"The baby was born ___ midnight.",options:["on","in","at","—"],answer:2,feedback:"Usamos AT com midnight, noon, dawn — pontos precisos no tempo."},
+  {q:"I finished medical school ___ 2018.",options:["on","at","in","—"],answer:2,feedback:"Usamos IN com anos."},
+  {q:"The surgery is ___ Tuesday morning.",options:["in","at","on","—"],answer:2,feedback:"Usamos ON com dias + período: ON Tuesday morning."},
+  {q:"We celebrate Christmas ___ December.",options:["at","on","in","—"],answer:2,feedback:"Usamos IN com meses. Note: Christmas Day = ON, Christmas (festividade) = AT."},
+  {q:"He arrived ___ noon.",options:["in","on","at","—"],answer:2,feedback:"Usamos AT com noon — ponto específico no tempo."},
+  {q:"___ Mondays, she works from home.",options:["In","At","On","—"],answer:2,feedback:"Usamos ON com dias da semana — incluindo Mondays (plural)."},
+  {q:"The symptoms appeared ___ the evening.",options:["on","at","in","—"],answer:2,feedback:"Usamos IN com períodos do dia: in the morning, in the afternoon, in the evening. Exceção: AT night."},
+  {q:"Which is CORRECT?",options:["I was born in Monday.","I was born on Monday.","I was born at Monday.","I was born Monday."],answer:1,feedback:"Dias da semana sempre com ON. 'I was born on Monday.'"},
+  {q:"Choose the sentence with the WRONG preposition:",options:["She works at night.","He arrived in 2020.","They met on Christmas Day.","I called you at the morning."],answer:3,feedback:"'at the morning' está errado. O correto é IN the morning. AT é usado com night — sem artigo."}
+];
+
+function renderQuiz() {
+  const c = document.getElementById('quiz-questions');
+  questions.forEach((q,i) => {
+    const item = document.createElement('div');
+    item.className = 'quiz-item';
+    item.innerHTML = `<div class="q-num">Question ${i+1} / 20</div><div class="q-text">${q.q}</div><div class="q-options">${q.options.map((opt,j)=>`<label class="q-option" id="opt-${i}-${j}"><input type="radio" name="q${i}" value="${j}"><label>${opt}</label></label>`).join('')}</div><div class="q-feedback" id="fb-${i}"></div>`;
+    c.appendChild(item);
+  });
+}
+
+function submitQuiz() {
+  let score = 0;
+  questions.forEach((q,i) => {
+    const sel = document.querySelector(`input[name="q${i}"]:checked`);
+    const fb = document.getElementById(`fb-${i}`);
+    document.querySelectorAll(`input[name="q${i}"]`).forEach(r => r.disabled = true);
+    if (!sel) { fb.className='q-feedback incorrect'; fb.textContent=`No answer. Correct: "${q.options[q.answer]}" — ${q.feedback}`; return; }
+    const ch = parseInt(sel.value);
+    document.getElementById(`opt-${i}-${ch}`).classList.add(ch===q.answer?'correct':'wrong');
+    if (ch!==q.answer) document.getElementById(`opt-${i}-${q.answer}`).classList.add('correct');
+    if (ch===q.answer) { score++; fb.className='q-feedback correct'; fb.textContent=`✓ Correct! ${q.feedback}`; }
+    else { fb.className='q-feedback incorrect'; fb.textContent=`✗ Incorrect. Correct: "${q.options[q.answer]}" — ${q.feedback}`; }
+  });
+  document.getElementById('score-num').textContent = `${score}/20`;
+  const pct = score/20*100;
+  document.getElementById('score-msg').textContent = pct===100 ? "Perfect score. Exceptional command of Prepositions of Time." : pct>=80 ? "Excellent work. Strong foundation in Prepositions of Time." : pct>=60 ? "Good progress. Review the prepositions where you made mistakes." : "Keep going — revisit the lesson notes and try again.";
+  const el = document.getElementById('quiz-score');
+  el.classList.add('show');
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+  const btn = document.querySelector('.quiz-submit');
+  btn.disabled=true; btn.style.opacity='0.3'; btn.style.cursor='default';
+}
+
+renderQuiz();
+
+/* ── SIDE NAV ── */
+function toggleNav() {
+  const nav = document.getElementById('sideNav');
+  const overlay = document.getElementById('navOverlay');
+  const toggle = document.getElementById('navToggle');
+  nav.classList.toggle('open');
+  overlay.classList.toggle('show');
+  toggle.classList.toggle('open');
+  document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
+}
+
+function closeNav() {
+  const nav = document.getElementById('sideNav');
+  const overlay = document.getElementById('navOverlay');
+  const toggle = document.getElementById('navToggle');
+  nav.classList.remove('open');
+  overlay.classList.remove('show');
+  toggle.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ── ACTIVE NAV LINK ── */
+const sideLinks = document.querySelectorAll('.side-nav-link');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  document.querySelectorAll('section[id]').forEach(s => {
+    if (window.scrollY >= s.offsetTop - 140) cur = s.id;
+  });
+  sideLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#'+cur));
+}, { passive: true });
+
+/* ESC to close */
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNav(); });
+
+</script>
+</body>
+</html>
